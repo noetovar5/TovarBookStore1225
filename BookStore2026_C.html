@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Noe Tovar Bookstore</title>
+
+  <style>
+    :root {
+      /* Background + text */
+      --bg1: #081633;
+      --bg2: #0b1f4b;
+      --bg3: #0a2a63;
+      --text: #eaf0ff;
+      --muted: rgba(234, 240, 255, 0.78);
+
+      /* Cards */
+      --card: #ffffff;
+      --cardText: #1f2a3a;
+
+      /* Accent (Gold) */
+      --accent: #f6c453;
+      --accentHover: #ffd77a;
+      --accentText: #1a1a1a;
+
+      /* Effects */
+      --shadow: 0 10px 30px rgba(0,0,0,0.25);
+      --shadowHover: 0 18px 45px rgba(0,0,0,0.35);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(246, 196, 83, 0.12), transparent 55%),
+        radial-gradient(1000px 700px at 80% 25%, rgba(120, 180, 255, 0.14), transparent 55%),
+        linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 45%, var(--bg3) 100%);
+      min-height: 100vh;
+    }
+
+    /* ===== Top scrolling announcement bar + icon row ===== */
+    .announce-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+    }
+
+    .announce {
+      background: var(--accent);
+      color: #000;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(0,0,0,0.18);
+    }
+
+    .announce-track {
+      display: inline-flex;
+      gap: 34px;
+      padding: 10px 0;
+      white-space: nowrap;
+      will-change: transform;
+      animation: ticker 18s linear infinite;
+    }
+
+    .announce-item {
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      font-size: 13px;
+      padding-left: 34px;
+    }
+
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: rgba(0,0,0,0.25);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(6px);
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      text-decoration: none;
+      color: rgba(234, 240, 255, 0.92);
+      font-weight: 700;
+      font-size: 13px;
+
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      transition: transform 160ms ease, box-shadow 200ms ease, background 200ms ease;
+    }
+
+    .social-link svg { fill: var(--accent); }
+
+    .social-link:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.10);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.30);
+    }
+
+    header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 20px 18px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      letter-spacing: 0.4px;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* Featured section */
+    .featured-wrap {
+      max-width: 1200px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+    }
+
+    .featured {
+      display: grid;
+      grid-template-columns: 1.1fr 1.4fr;
+      gap: 22px;
+      align-items: center;
+
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(6px);
+      border-radius: var(--radius);
+      padding: 22px;
+
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .featured::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -30%;
+      width: 60%;
+      height: 200%;
+      transform: rotate(20deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.10), transparent);
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .featured img {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 10px;
+      box-shadow: 0 18px 55px rgba(0,0,0,0.45);
+      justify-self: center;
+    }
+
+    .featured h2 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      letter-spacing: 0.2px;
+    }
+
+    .featured p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(246, 196, 83, 0.16);
+      border: 1px solid rgba(246, 196, 83, 0.35);
+      color: #ffe5a8;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 12px 0 0;
+      color: #ffffff;
+    }
+
+    /* Buttons (Gold accent) */
+    .buy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+
+      background: var(--accent);
+      color: var(--accentText);
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.22);
+      transition: transform 160ms ease, box-shadow 200ms ease, filter 200ms ease, background 200ms ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .buy-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 90%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-18deg);
+      transition: left 420ms ease;
+      pointer-events: none;
+    }
+
+    .buy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.28);
+      filter: brightness(1.02);
+      background: var(--accentHover);
+    }
+
+    .buy-btn:hover::after { left: 140%; }
+
+    .buy-btn:active {
+      transform: translateY(0px);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.22);
+    }
+
+    /* ===== Catalog section headings + 3-across grids ===== */
+    .catalog {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 20px 46px;
+    }
+
+    /* Centered GOLD headings with glow */
+    .section-heading {
+      margin: 26px 0 14px;
+      text-align: center;
+      font-size: 20px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-shadow:
+        0 0 10px rgba(246,196,83,0.35),
+        0 0 20px rgba(246,196,83,0.22),
+        0 0 30px rgba(246,196,83,0.14);
+    }
+
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 across */
+      gap: 26px;
+      margin-bottom: 18px;
+    }
+
+    .book {
+      background: var(--card);
+      color: var(--cardText);
+      padding: 18px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+
+      transition: transform 180ms ease, box-shadow 220ms ease;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .book:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadowHover);
+    }
+
+    .book img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .book h3 {
+      font-size: 17px;
+      margin: 14px 0 8px;
+    }
+
+    .book p {
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0 0 12px;
+      color: rgba(31,42,58,0.86);
+    }
+
+    .book .price {
+      color: rgba(31,42,58,0.9);
+      margin: 10px 0 12px;
+      font-size: 16px;
+    }
+
+    /* ===== Gold Mission Footer Banner ===== */
+    .mission-banner {
+      background: var(--accent);
+      color: #000;
+      border-top: 1px solid rgba(0,0,0,0.18);
+    }
+
+    .mission-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 20px;
+      text-align: center;
+    }
+
+    .mission-inner h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .mission-inner p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 16px 26px;
+      font-size: 13px;
+      color: rgba(234,240,255,0.75);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 980px) {
+      .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .store-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .featured {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .featured img { max-width: 280px; }
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .announce-track { animation: none; }
+      .buy-btn, .book, .social-link { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top scrolling announcement bar -->
+  <div class="announce-wrap" role="region" aria-label="Site announcement">
+    <div class="announce" aria-hidden="true">
+      <div class="announce-track">
+        <span class="announce-item">WELCOME! SITEWIDE SALE. Soft Cover, Hard Cover, and Ebooks Available.</span>
+        <span class="announce-item">WELCOME! SITEWIDE SALE. Soft Cover, Hard Cover, and Ebooks Available.</span>
+        <span class="announce-item">WELCOME! SITEWIDE SALE. Soft Cover, Hard Cover, and Ebooks Available.</span>
+        <span class="announce-item">WELCOME! SITEWIDE SALE. Soft Cover, Hard Cover, and Ebooks Available.</span>
+
+        <span class="announce-item">WELCOME! SITEWIDE SALE. Soft Cover, Hard Cover, and Ebooks Available.</span>
+        <span class="announce-item">WELCOME! SITEWIDE SALE. Soft Cover, Hard Cover, and Ebooks Available.</span>
+        <span class="announce-item">WELCOME! SITEWIDE SALE. Soft Cover, Hard Cover, and Ebooks Available.</span>
+        <span class="announce-item">WELCOME! SITEWIDE SALE. Soft Cover, Hard Cover, and Ebooks Available.</span>
+      </div>
+    </div>
+
+    <!-- Icons under the scrolling bar -->
+    <div class="social-row" aria-label="Social links">
+      <a class="social-link" target="_blank" rel="noopener noreferrer"
+         href="https://www.linkedin.com/in/noe-tovar-mba?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B19FBPWXJSzqktqJETvB7cA%3D%3D"
+         aria-label="Visit my LinkedIn profile">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.5 23.5h4V7.98h-4V23.5ZM8.02 7.98h3.83v2.12h.05c.53-1 1.84-2.12 3.78-2.12 4.04 0 4.78 2.66 4.78 6.12v9.4h-4v-8.34c0-1.99-.04-4.55-2.77-4.55-2.78 0-3.2 2.17-3.2 4.41v8.48h-4V7.98Z"></path>
+        </svg>
+        <span>LinkedIn</span>
+      </a>
+
+      <a class="social-link" target="_blank" rel="noopener noreferrer"
+         href="https://noe.noetovar.com/"
+         aria-label="Visit my website">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm7.93 9H17.7a15.7 15.7 0 0 0-1.48-5.05A8.03 8.03 0 0 1 19.93 11ZM12 4.07c1.15 1.17 2.08 3.3 2.56 5.93H9.44C9.92 7.37 10.85 5.24 12 4.07ZM4.07 13H6.3c.2 1.83.74 3.56 1.48 5.05A8.03 8.03 0 0 1 4.07 13Zm2.23-2H4.07a8.03 8.03 0 0 1 3.71-5.05A15.7 15.7 0 0 0 6.3 11ZM12 19.93c-1.15-1.17-2.08-3.3-2.56-5.93h5.12c-.48 2.63-1.41 4.76-2.56 5.93ZM15.84 18.05c.74-1.49 1.28-3.22 1.48-5.05h2.23a8.03 8.03 0 0 1-3.71 5.05ZM17.32 11c-.2-1.83-.74-3.56-1.48-5.05A8.03 8.03 0 0 1 19.55 11h-2.23Z"></path>
+        </svg>
+        <span>About the Author.</span>
+      </a>
+    </div>
+  </div>
+
+  <header>
+    <h1>Noe Tovar Bookstore</h1>
+    <p>Practical guides for technology, systems, and real-world problem solving</p>
+  </header>
+
+  <!-- Featured Book -->
+  <section class="featured-wrap">
+    <div class="featured">
+      <div>
+        <div class="badge">Featured Book Coming Soon</div>
+        <h2>Mastering Log Types</h2>
+        <p>
+          A hands-on guide to master troubleshooting with Windows and Linux Logs—
+          written from 30 years of production environments, not theory.
+        </p>
+
+        <a class="buy-btn" href="#">
+          Buy In January <span aria-hidden="true">→</span>
+        </a>
+
+        <div class="price">$29.99</div>
+      </div>
+
+      <div>
+        <img src="logtypes.jpg" alt="Mastering Print Production cover">
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <section class="catalog">
+
+    <h2 class="section-heading">SELF HELP BOOKS.</h2>
+
+    <div class="store-grid">
+      <div class="book">
+        <img src="Emotional Quicksand.jpg" alt="Emotional Quicksand">
+        <h3>Emotional Quicksand</h3>
+        <p>In our daily lives, there is this effect where toxic people and negativity can suck you in.</p>
+        <div class="price">$13.99</div>
+        <a class="buy-btn" href="https://a.co/d/ffrO8Oe">Buy on Amazon →</a>
+      </div>
+
+      <div class="book">
+        <img src="Mastering Soft Skills.jpg" alt="Confidence Under Pressure cover">
+        <h3>Mastering Soft Skills</h3>
+        <p>Certain abilities can significantly ease our journey and make it more fulfilling.</p>
+        <div class="price">$19.99</div>
+        <a class="buy-btn" href="https://a.co/d/3FEa729">Buy on Amazon →</a>
+      </div>
+
+      <div class="book">
+        <img src="Anyone Can Change Anything.jpg" alt="Anyone Can Change Anything">
+        <h3>Anyone Can Change Anything</h3>
+        <p>Are you ready to break free from limitations and unlock the incredible potential within you?</p>
+        <div class="price">$24.99</div>
+        <a class="buy-btn" href="https://a.co/d/bI6UWBa">Buy on Amazon →</a>
+      </div>
+    </div>
+<!-- Catalog of Technology books after this next heading -->
+    <h2 class="section-heading">Learning Tech Made fun</h2>
+
+    <div class="store-grid">
+      <div class="book">
+        <img src="Begginners Guide to command line linux.jpg" alt="Learning Linux Made Fun cover">
+        <h3>Begginners Guide to command line linux</h3>
+        <p>A BEGINNER'S GUIDE TO COMMAND LINE AND SYSTEM ADMINISTRATION</p>
+        <div class="price">$29.99</div>
+        <a class="buy-btn" href="https://a.co/d/38wLGIG">Buy on Amazon →</a>
+      </div>
+
+      <div class="book">
+        <img src="Master Cloud Computing.jpg" alt="Troubleshooting with Logs cover">
+        <h3>Master Cloud Computing</h3>
+        <p>This has revolutionized how businesses operate, offering unparalleled flexibility, scalability, and resilience.</p>
+        <div class="price">$13.99</div>
+        <a class="buy-btn" href="https://a.co/d/bxl1SmA">Buy on Amazon →</a>
+      </div>
+
+      <div class="book">
+        <img src="Master the power of LInux.jpg" alt="Master the power of LInux">
+        <h3>Master the power of LInux</h3>
+        <p>Explore advanced topics such as shell scripting, system administration, and network configuration.</p>
+        <div class="price">$23.99</div>
+        <a class="buy-btn" href="https://a.co/d/dMoDgFj">Buy on Amazon →</a>
+      </div>
+
+      <div class="book">
+        <img src="Delivering Great Customer Service.jpg" alt="Delivering Great Customer Service">
+        <h3>Delivering Great Customer Service</h3>
+        <p>It's not just best practices; it's the art and science of delivering outstanding customer experiences.</p>
+        <div class="price">$9.99</div>
+        <a class="buy-btn" href="https://a.co/d/ciVZLbo">Buy on Amazon →</a>
+      </div>
+
+      <div class="book">
+        <img src="Mastering Adobe TypeKit Fonts.jpg" alt="Mastering Adobe TypeKit Fonts">
+        <h3>Mastering Adobe TypeKit Fonts</h3>
+        <p>Mastering Adobe Fonts is the definitive, guide to harnessing Adobe Typekit and Creative Cloud Fonts.</p>
+        <div class="price">$14.49</div>
+        <a class="buy-btn" href="https://a.co/d/72oNeGb">Buy on Amazon →</a>
+      </div>
+
+      <div class="book">
+        <img src="MasteringLogs.jpg" alt="MasteringLogs">
+        <h3>Mastering Logs</h3>
+        <p>The ultimate windows and linux logs guide.</p>
+        <div class="price">$29.99</div>
+        <a class="buy-btn" href="#">Coming Soon →</a>
+      </div>
+
+      <div class="book">
+        <img src="HandsonLinux.jpg" alt="HandsonLinux">
+        <h3>Handson on tutorial for Linux</h3>
+        <p>Practical Hands on way to learn Linux.</p>
+        <div class="price">$19.49</div>
+        <a class="buy-btn" href="#">Coming Soon →</a>
+      </div>
+
+      <div class="book">
+        <img src="Master MultiTasking.jpg" alt="Master MultiTasking">
+        <h3>Master MultiTasking</h3>
+        <p>Discover how to prioritize tasks, develop laser-sharp focus, and minimize distractions.</p>
+        <div class="price">$13.99</div>
+        <a class="buy-btn" href="https://a.co/d/0vJeF1V">Buy on Amazon →</a>
+      </div>
+
+      <div class="book">
+        <img src="Master Tech Support OnBoarding.jpg" alt="Master Tech Support OnBoarding">
+        <h3>Master Tech Support OnBoarding</h3>
+        <p>This book is your definitive roadmap to triumph in the dynamic realm of technical support.</p>
+        <div class="price">$9.99</div>
+        <a class="buy-btn" href="https://a.co/d/3R7MknD">Buy on Amazon →</a>
+      </div>
+    </div>
+    <!-- NEW: Fantasy section before footer -->
+    <h2 class="section-heading">Fantasy</h2>
+
+    <div class="store-grid">
+      <div class="book">
+        <img src="Bound By Majic.jpg" alt="Bound By Majic">
+        <h3>Bound By Majic</h3>
+        <p>Step into a world where curses, destiny, and friendship collide.</p>
+        <div class="price">$24.99</div>
+        <a class="buy-btn" href="https://a.co/d/hFyLRir">Buy & Download →</a>
+      </div>
+
+      <div class="book">
+        <img src="Bound By Magic book 2.jpg" alt="Bound By Magic book 2">
+        <h3>The Origins of the Concil of Magic.</h3>
+        <p>The Origins of the Council of Magic. A Magical Trilogy.</p>
+        <div class="price">$19.99</div>
+        <a class="buy-btn" href="#">Coming Soon →</a>
+      </div>
+
+      <div class="book">
+        <img src="Book3TheLoveTriangle.jpg" alt="Book3TheLoveTriangle">
+        <h3>Book3TheLoveTriangle</h3>
+        <p>The love triagle.</p>
+        <div class="price">$19.99</div>
+        <a class="buy-btn" href="#">Coming Soon →</a>
+      </div>
+ </div>
+     <!-- NEW: Mastering Printing Collection -->
+    <h2 class="section-heading">Mastering Printing Collection.</h2>
+
+    <div class="store-grid">
+      <div class="book">
+        <img src="Digital Press Printing Mastery.jpg" alt="Digital Press Printing Mastery">
+        <h3>Digital Press Printing Mastery</h3>
+        <p>Designing for digital printing isdifferent from making stuff for an old-school printing machine</p>
+        <div class="price">$19.99</div>
+        <a class="buy-btn" href="https://a.co/d/1Rd3inJ">Buy on Amazon →</a>
+      </div>
+
+      <div class="book">
+        <img src="Understanding Color.jpg" alt="Understanding Color Management">
+        <h3>Understanding Consistent Repetable Color.</h3>
+        <p>Unlock the secrets of stunning digital prints.</p>
+        <div class="price">$19.99</div>
+        <a class="buy-btn" href="https://a.co/d/01PfN3i">Buy on Amazon →</a>
+      </div>
+
+      <div class="book">
+        <img src="Mastering Print Production.jpg" alt="Mastering Print Production">
+        <h3>ULTIMATE GUIDE TO INDUSTRY STANDARDS, DESIGN, AND BEST PRACTICES
+        <p>Gain the knowledge and confidence to produce consistently high-quality printed projects.</p>
+        <div class="price">$19.99</div>
+        <a class="buy-btn" href="https://a.co/d/9W2ksrX">Buy on Amazon →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Banner (Gold) -->
+  <section class="mission-banner" aria-label="Our Mission">
+    <div class="mission-inner">
+      <h3>My Mission</h3>
+      <p>
+        I am passionate about sharing knowledge. I wish to share everything I have learned in my Career to help the next generation.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Noe Tovar · All Rights Reserved
+  </footer>
+
+</body>
+</html>
